@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BORTAS – Safe, Smart, Energy Efficient Luxury Homes (Redesign POC)</title>
+<style>
+:root{--ink:#22262b;--mut:#5f666e;--warm:#f6f2ec;--line:#e4ded4;--acc:#2f7d6d;--acc2:#1f5c4f;--sand:#c9a977;--r:14px}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:'Helvetica Neue',Arial,sans-serif;color:var(--ink);line-height:1.65;overflow-x:hidden;background:#fff}
+img{max-width:100%;display:block}a{color:inherit}
+.w{max-width:1200px;margin:auto;padding:0 22px}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:13px 26px;border-radius:4px;font-weight:700;font-size:.92rem;letter-spacing:.3px;text-decoration:none;border:2px solid var(--acc);cursor:pointer;transition:.2s}
+.btn:hover{background:var(--acc2);border-color:var(--acc2)}.btn.o{background:transparent;color:#fff;border-color:#fff}.btn.o:hover{background:#fff;color:var(--ink)}.btn.d{background:transparent;color:var(--ink);border-color:var(--ink)}.btn.d:hover{background:var(--ink);color:#fff}
+.ph{background:linear-gradient(135deg,#d8d1c4,#b9b2a4);display:grid;place-items:center;color:#fff;font-weight:700;min-height:100%;width:100%}
+header{position:fixed;top:0;left:0;right:0;z-index:60;transition:.3s;background:linear-gradient(#0009,transparent)}
+header.s{background:#fff;box-shadow:0 2px 18px #0001}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo img{height:44px;background:#fff;border-radius:6px;padding:4px 8px}
+nav{display:flex;gap:4px;align-items:center}nav>div{position:relative}
+nav a.l{display:block;padding:10px 11px;color:#fff;text-decoration:none;font-size:.88rem;font-weight:600}header.s nav a.l{color:var(--ink)}nav a.l:hover{color:var(--sand)}
+.dd{position:absolute;top:100%;left:0;min-width:230px;background:#fff;box-shadow:0 14px 30px #0002;border-radius:8px;padding:8px;display:none}
+nav>div:hover .dd,nav>div:focus-within .dd{display:block}.dd a{display:block;padding:8px 12px;font-size:.86rem;text-decoration:none;color:var(--ink);border-radius:6px}.dd a:hover{background:var(--warm)}
+.burger{display:none;background:none;border:0;color:#fff;font-size:1.8rem;cursor:pointer}header.s .burger{color:var(--ink)}.mcta{display:none}
+.hero{min-height:100vh;display:flex;align-items:center;color:#fff;background:#2b2f33 url(https://bortas.com.au/wp-content/uploads/2021/11/1.jpg) center/cover;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b1210cc,#0b121055)}
+.hero .w{position:relative;padding-top:80px}.eyebrow{letter-spacing:3px;font-size:.8rem;color:var(--sand);font-weight:700;text-transform:uppercase}
+h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.08;margin:14px 0 20px;max-width:760px}.hero p{max-width:560px;font-size:1.12rem;color:#e7ebe9}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.scroll{position:absolute;bottom:26px;left:50%;font-size:.75rem;letter-spacing:2px;color:#fff;text-align:center;animation:b 2s infinite}@keyframes b{50%{transform:translateY(8px)}}
+.sec{padding:96px 0}.warm{background:var(--warm)}.dark{background:#1d2124;color:#fff}
+h2{font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.2;margin-bottom:14px}.lead{color:var(--mut);max-width:640px;margin-bottom:40px}.dark .lead{color:#b9c0c6}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}.split img,.split .ph{border-radius:var(--r);height:460px;object-fit:cover;width:100%}
+ul.tick{list-style:none;padding:0;margin:18px 0 26px}ul.tick li{padding:6px 0 6px 28px;position:relative}ul.tick li::before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:700}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.g2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.tile{position:relative;border-radius:var(--r);overflow:hidden;height:340px;color:#fff;text-decoration:none;display:block;background:#2b2f33}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.5s}.tile:hover img{transform:scale(1.06)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 35%,#000b)}
+.tile div{position:absolute;z-index:2;left:22px;right:22px;bottom:20px}.tile h3{font-size:1.25rem}.tile p{font-size:.88rem;color:#e2e6e8}.tile span{font-size:.82rem;font-weight:700;color:var(--sand)}
+.tile.tall{height:420px}
+.feat{background:#fff;padding:28px;border-radius:var(--r);border:1px solid var(--line)}.feat i{font-style:normal;font-size:1.6rem;display:block;margin-bottom:10px}.feat h3{font-size:1.05rem;margin-bottom:6px}.feat p{font-size:.92rem;color:var(--mut)}
+.tech{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.tech div{border:1px solid #3a4046;border-radius:var(--r);padding:28px}.tech h3{color:var(--sand);font-size:1rem;letter-spacing:1px;margin-bottom:8px}.tech p{color:#b9c0c6;font-size:.9rem}
+.help{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:30px 0}.help button{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:26px 18px;font:inherit;font-weight:700;cursor:pointer;text-align:left;transition:.2s}.help button:hover{border-color:var(--acc);transform:translateY(-4px);box-shadow:0 12px 26px #0001}.help i{display:block;font-style:normal;font-size:1.8rem;margin-bottom:8px}
+.faq{border-bottom:1px solid var(--line)}.faq button{width:100%;background:none;border:0;text-align:left;padding:20px 0;font:inherit;font-weight:700;font-size:1.02rem;cursor:pointer;display:flex;justify-content:space-between}.faq button::after{content:"+";color:var(--acc);font-size:1.4rem}.faq.o button::after{content:"–"}
+.faq div{max-height:0;overflow:hidden;transition:.3s;color:var(--mut)}.faq.o div{padding-bottom:20px}
+.band{background:linear-gradient(#0b1210cc,#0b1210cc),url(https://bortas.com.au/wp-content/uploads/2021/11/bottom-img-1536x452-1.jpg) center/cover #1d2124;color:#fff;text-align:center;padding:100px 0}.band p{color:#d5dbd9;margin-bottom:26px}.band .cta{justify-content:center}
+footer{background:#14171a;color:#aab2b8;padding:64px 0 0;font-size:.9rem}.fg{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:34px}footer h4{color:#fff;margin-bottom:12px}footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{color:var(--sand)}.fg img{height:40px;background:#fff;border-radius:6px;padding:4px 8px;margin-bottom:14px}
+.cp{border-top:1px solid #2a2f34;margin-top:40px;padding:20px;text-align:center;font-size:.8rem}
+#fab{position:fixed;right:22px;bottom:22px;width:64px;height:64px;border-radius:50%;border:0;background:var(--acc);color:#fff;font-size:1.7rem;cursor:pointer;box-shadow:0 10px 28px #0005;z-index:90}
+#fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--acc);animation:p 2.4s infinite}@keyframes p{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.3);opacity:0}}
+#chat{position:fixed;right:22px;bottom:22px;width:390px;max-width:calc(100vw - 20px);height:600px;max-height:calc(100vh - 40px);background:#fff;border-radius:18px;box-shadow:0 24px 70px #0006;display:none;flex-direction:column;overflow:hidden;z-index:95}
+#chat.on{display:flex}#chat.min{height:62px}#chat.min .cb,#chat.min .cq,#chat.min form{display:none}
+.ch{display:flex;align-items:center;gap:10px;background:#1d2124;color:#fff;padding:12px 14px}.ch img{height:30px;background:#fff;border-radius:5px;padding:2px 5px}.ch div{flex:1;line-height:1.2}.ch small{color:#8fd9c6;font-size:.74rem}.ch button{background:#ffffff22;color:#fff;border:0;width:30px;height:30px;border-radius:7px;cursor:pointer}
+.cb{flex:1;overflow:auto;padding:14px;background:#f4f1ec;display:flex;flex-direction:column;gap:10px}
+.m{max-width:88%;padding:10px 14px;border-radius:14px;font-size:.9rem;white-space:pre-line;animation:i .25s}@keyframes i{from{opacity:0;transform:translateY(6px)}}
+.m.b{background:#fff;border-bottom-left-radius:3px;box-shadow:0 1px 5px #0001}.m.u{background:var(--acc);color:#fff;align-self:flex-end;border-bottom-right-radius:3px}
+.m a{color:var(--acc2);font-weight:700}.ty{display:flex;gap:4px;padding:12px 14px}.ty i{width:7px;height:7px;background:#999;border-radius:50%;animation:t 1s infinite}.ty i:nth-child(2){animation-delay:.15s}.ty i:nth-child(3){animation-delay:.3s}@keyframes t{50%{transform:translateY(-5px);opacity:.4}}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.row button,.row a,.cq button{background:#fff;border:1px solid var(--acc);color:var(--acc2);border-radius:99px;padding:6px 12px;font-size:.8rem;font-weight:600;cursor:pointer;text-decoration:none}.row button:hover,.cq button:hover{background:var(--acc);color:#fff}
+.cq{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#f4f1ec;border-top:1px solid var(--line);max-height:104px;overflow:auto}
+#chat form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}#chat input{flex:1;border:1px solid #d6d0c6;border-radius:99px;padding:10px 14px;font:inherit;outline:none}#chat form button{background:var(--acc);color:#fff;border:0;border-radius:50%;width:42px;cursor:pointer}
+@media(max-width:1020px){.g3,.tech{grid-template-columns:1fr 1fr}.help{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr;gap:30px}.fg{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.burger{display:block}nav{display:none;position:absolute;top:78px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:12px 18px 18px;max-height:calc(100vh - 78px);overflow:auto}nav.on{display:flex}nav a.l{color:var(--ink)!important}.dd{position:static;display:block;box-shadow:none;padding:0 0 0 12px}.mcta{display:inline-block;margin-right:8px;padding:8px 12px;font-size:.78rem}}
+@media(max-width:640px){.g3,.g2,.tech,.help,.fg{grid-template-columns:1fr}.sec{padding:64px 0}.split img,.split .ph{height:300px}#chat{right:8px;bottom:8px;width:calc(100vw - 16px);height:calc(100vh - 16px)}}
+</style>
+</head>
+<body>
+<header id="hd"><div class="w nav">
+  <a class="logo" href="#home"><img src="https://bortas.com.au/wp-content/uploads/2021/11/cropped-logo_new2.png" alt="BORTAS"></a>
+  <div style="display:flex;align-items:center"><a class="btn mcta" href="#" data-chat="project">Discuss Your Project</a><button class="burger" id="bg" aria-label="Menu" aria-expanded="false">☰</button></div>
+  <nav id="nv">
+    <div><a class="l" href="#home">Home</a></div>
+    <div><a class="l" href="#about">About Us</a></div>
+    <div><a class="l" href="#designs">Home Designs ▾</a><div class="dd"><a href="https://bortas.com.au/modern-home-designs/">Exterior Designs</a><a href="https://bortas.com.au/modern-home-designs/#interior-designs">Interior Designs</a><a href="https://bortas.com.au/modern-home-designs/#kitchens">Kitchens</a><a href="https://bortas.com.au/modern-home-designs/#bathrooms">Bathrooms</a><a href="https://bortas.com.au/modern-home-designs/#bedrooms">Bedrooms</a></div></div>
+    <div><a class="l" href="#tiny">Tiny Homes ▾</a><div class="dd"><a href="https://bortas.com.au/bortas-tiny-homes/#bortas-capsule-homes">Capsule Homes</a><a href="https://bortas.com.au/bortas-tiny-homes/#bortas-space-homes">Space Homes</a><a href="https://bortas.com.au/bortas-tiny-homes/#bortas-apple-pod-homes">Apple Pod Homes</a><a href="https://bortas.com.au/bortas-tiny-homes/#bortas-granny-flats">Granny Flats</a><a href="https://bortas.com.au/bortas-tiny-homes/#bortas-house-on-wheels">House on Wheels</a><a href="https://bortas.com.au/bortas-tiny-homes/#bortas-sunrooms">Sunrooms</a></div></div>
+    <div><a class="l" href="#projects">Projects</a></div>
+    <div><a class="l" href="#technology">Technology</a></div>
+    <div><a class="l" href="#products">Innovative Products ▾</a><div class="dd"><a href="https://bortas.com.au/our-innovation/">Bormag Double Panel</a><a href="https://bortas.com.au/our-innovation/#bormag-triple-panel">Bormag Triple Panel</a><a href="https://bortas.com.au/our-innovation/#bormag-boards">Bormag Boards</a><a href="https://bortas.com.au/energy-heating/">Energy &amp; Heating</a><a href="https://bortas.com.au/certifications/">Certifications</a></div></div>
+    <div><a class="l" href="https://bortas.com.au/contact-us/">Contact</a></div>
+    <a class="btn" href="#" data-chat="project">Discuss Your Project</a>
+  </nav></div></header>
+
+<section class="hero" id="home"><div class="w">
+  <span class="eyebrow">Safe · Smart · Energy Efficient Luxury Homes</span>
+  <h1>Building Smarter. Living Better.</h1>
+  <p>Discover innovative home designs, modern living solutions and advanced building technologies designed to create better spaces for the future.</p>
+  <div class="cta"><a class="btn" href="#solutions">Explore Our Solutions</a><a class="btn o" href="#" data-chat="project">Discuss Your Project</a></div></div>
+  <div class="scroll">SCROLL<br>↓</div></section>
+
+<section class="sec" id="about"><div class="w split">
+  <div><span class="eyebrow" style="color:var(--acc)">About BORTAS</span><h2>Redefining the Way We Build and Live</h2>
+  <p>BORTAS is an Australian company offering modern designs in its safe, smart, energy efficient, luxury homes. With more than 30 years of experience, founder Kayhan Bozkurt developed a total solution to current problems in the building industry through Bormag (patent pending), allowing modern, smart, highly insulated and energy efficient homes with full design flexibility.</p>
+  <ul class="tick"><li>Extremely comfortable</li><li>Safest in the market: fire, chemical, water and sound safe</li><li>Healthier, made from natural materials</li><li>Strongest against fire and wind</li><li>Energy efficient, highly insulated with Bormag</li><li>Quickest to build and cheaper</li></ul>
+  <a class="btn d" href="https://bortas.com.au/about-us/">Learn More About BORTAS</a></div>
+  <img src="https://bortas.com.au/wp-content/uploads/2023/12/BORTAS_Capsule_Houses.png" alt="BORTAS capsule houses"></div></section>
+
+<section class="sec warm" id="solutions"><div class="w"><h2>Explore Our Solutions</h2><p class="lead">The main categories on the BORTAS website, in one place.</p><div class="g3" id="sol"></div></div></section>
+
+<section class="sec" id="designs"><div class="w"><h2>Featured Home Designs</h2><p class="lead">Modern exterior designs from the BORTAS gallery. Dimensions and pricing are not published, so our team can discuss those with you.</p><div class="g3" id="des"></div></div></section>
+
+<section class="sec dark" id="tiny"><div class="w split">
+  <img src="https://bortas.com.au/wp-content/uploads/photo-gallery/Capsule_Homes/BORTAS_E6_Capsule_Houses.png" alt="BORTAS E6 Capsule Houses">
+  <div><span class="eyebrow">BORTAS Tiny Homes</span><h2>Small Spaces. Smarter Living.</h2><p class="lead" style="margin-bottom:20px">Explore innovative tiny home solutions designed to make modern living more flexible and functional. The range includes:</p>
+  <ul class="tick"><li>Capsule Homes &amp; Space Homes</li><li>Apple Pod Homes</li><li>Granny Flats</li><li>House on Wheels</li><li>Sunrooms</li></ul>
+  <div class="cta"><a class="btn" href="https://bortas.com.au/bortas-tiny-homes/">Explore Tiny Homes</a><a class="btn o" href="#" data-chat="tiny">Ask About Tiny Homes</a></div></div></div></section>
+
+<section class="sec"><div class="w"><h2>Why Choose BORTAS?</h2><p class="lead">Strengths stated on the BORTAS website.</p><div class="g3" id="why"></div></div></section>
+
+<section class="sec dark" id="technology"><div class="w"><h2>Innovative Technology</h2><p class="lead">BORTAS products are technology friendly. The website lists these technology offerings; the team can explain how each works for your project.</p>
+<div class="tech"><div><h3>SMART HUB SYSTEMS</h3><p>Listed on the BORTAS technology page.</p></div><div><h3>VOICE COMMAND ACTIVATION</h3><p>Listed on the BORTAS technology page.</p></div><div><h3>VENTILATION &amp; AIR DISTRIBUTION</h3><p>Ventilation and air distribution units, listed on the technology page.</p></div></div>
+<p style="margin-top:30px"><a class="btn" href="https://bortas.com.au/technology/">Explore Our Technology</a></p></div></section>
+
+<section class="sec warm" id="products"><div class="w"><h2>Innovative Products &amp; Energy</h2><p class="lead">Bormag building products and energy and heating systems.</p><div class="g3" id="prod"></div></div></section>
+
+<section class="sec" id="projects"><div class="w"><h2>Featured Projects</h2><p class="lead">Two projects are currently published on the BORTAS website. Further project details are marked "coming soon" there.</p>
+<div class="g2"><a class="tile tall" href="https://bortas.com.au/projects/"><img src="https://bortas.com.au/wp-content/uploads/photo-gallery/Projects/Pakenham/001.jpg" alt="Pakenham Project"><div><h3>Pakenham Project</h3><span>View Project →</span></div></a>
+<a class="tile tall" href="https://bortas.com.au/projects/"><img src="https://bortas.com.au/wp-content/uploads/photo-gallery/imported_from_media_libray/001_%281%29.jpg" alt="Cranbourne South"><div><h3>Cranbourne South</h3><span>View Project →</span></div></a></div>
+<p style="margin-top:20px;color:var(--mut)">Project categories on the site: Houses · House &amp; Land Package · Display Houses · Flats · Units · Town Houses · Villas.</p></div></section>
+
+<section class="sec warm"><div class="w"><h2>Let's Bring Your Project to Life</h2><p class="lead">What are you looking for? Choose an option and our assistant will take it from there.</p>
+<div class="help"><button data-chat="newhome"><i>🏠</i>Building a New Home</button><button data-chat="tiny"><i>🏕️</i>Exploring Tiny Homes</button><button data-chat="products"><i>🧱</i>Interested in Innovative Products</button><button data-chat="energy"><i>⚡</i>Looking for Smart Home &amp; Energy Solutions</button></div>
+<a class="btn" href="#" data-chat="project">Start Your Enquiry</a></div></section>
+
+<section class="sec"><div class="w"><h2>Trust &amp; Credentials</h2><p class="lead">No customer testimonials are published on the current website, so this section shows verified company information only.</p>
+<div class="g3"><div class="feat"><i>🛠️</i><h3>30+ years of experience</h3><p>Founder Kayhan Bozkurt brings more than 30 years in the building industry.</p></div><div class="feat"><i>📄</i><h3>Certifications &amp; MSDS</h3><p>Certification and MSDS documents are published on the BORTAS website. <a href="https://bortas.com.au/certifications/">View</a></p></div><div class="feat"><i>🏢</i><h3>Registered Australian company</h3><p>BORTAS, a division of Packaging Operations Pty Ltd. ABN 89 144 821 232.</p></div></div></div></section>
+
+<section class="sec warm" id="faq"><div class="w" style="max-width:820px"><h2>Frequently Asked Questions</h2><div id="fq"></div></div></section>
+
+<section class="band"><div class="w"><h2>Have a Project in Mind?</h2><p>Talk to our team about your requirements and discover the right solutions for your next project.</p><div class="cta"><a class="btn" href="#" data-chat="project">Discuss Your Project</a><a class="btn o" href="https://bortas.com.au/contact-us/">Contact BORTAS</a></div></div></section>
+
+<footer><div class="w fg">
+ <div><img src="https://bortas.com.au/wp-content/uploads/2019/12/logo_new.png" alt="BORTAS"><p>Safe, smart, energy efficient luxury homes. An Australian company with modern designs and Bormag building solutions.</p></div>
+ <div><h4>Quick Links</h4><a href="https://bortas.com.au/about-us/">About Us</a><a href="https://bortas.com.au/projects/">Projects</a><a href="https://bortas.com.au/news/">Media</a><a href="https://bortas.com.au/finance/">Finance</a><a href="https://bortas.com.au/insurance/">Insurance</a></div>
+ <div><h4>Solutions</h4><a href="https://bortas.com.au/modern-home-designs/">Home Designs</a><a href="https://bortas.com.au/bortas-tiny-homes/">Tiny Homes</a><a href="https://bortas.com.au/our-innovation/">Innovative Products</a><a href="https://bortas.com.au/energy-heating/">Energy &amp; Heating</a><a href="https://bortas.com.au/technology/">Technology</a><a href="https://bortas.com.au/certifications/">Certifications &amp; MSDS</a></div>
+ <div><h4>Contact</h4><a href="tel:+61475409065">+61 475 409 065</a><a href="mailto:info@bortas.com.au">info@bortas.com.au</a><a href="https://www.facebook.com/bortas.ptyltd" target="_blank" rel="noopener">Facebook</a></div></div>
+ <div class="cp">© 2026 All Rights Reserved. ABN: 89 144 821 232 | BORTAS division of Packaging Operations Pty Ltd · Redesign proof of concept, not the live website. No privacy policy link is published on the current site.</div></footer>
+
+<button id="fab" aria-label="Open BORTAS Assistant">💬</button>
+<div id="chat" role="dialog" aria-label="BORTAS Assistant">
+ <div class="ch"><img src="https://bortas.com.au/wp-content/uploads/2021/11/cropped-logo_new2.png" alt=""><div><b>BORTAS Assistant</b><br><small>● Virtual assistant (demo, not a live AI)</small></div><button id="mn" aria-label="Minimise">–</button><button id="cl" aria-label="Close">✕</button></div>
+ <div class="cb" id="cb"></div><div class="cq" id="cq"></div>
+ <form id="cf"><input id="ci" placeholder="Type your message…" autocomplete="off" aria-label="Message"><button aria-label="Send">➤</button></form></div>
+
+<script>
+const U='https://bortas.com.au/',I=U+'wp-content/uploads/',$=s=>document.querySelector(s);
+/* ===== KNOWLEDGE BASE (verified from bortas.com.au: home, technology, projects pages) ===== */
+const KB={phone:'+61 475 409 065',email:'info@bortas.com.au',contact:U+'contact-us/',
+ sol:[['Modern Home Designs','Exterior, interior, kitchen, bathroom and bedroom designs.',I+'photo-gallery/modern_exterior_designs_3.jpg',U+'modern-home-designs/'],
+ ['BORTAS Tiny Homes','Capsule, Space, Apple Pod, Granny Flats, House on Wheels and Sunrooms.',I+'photo-gallery/Capsule_Homes/BORTAS_E6_Capsule_House.png',U+'bortas-tiny-homes/'],
+ ['House & Land Packages','Listed as a project category on the BORTAS website.',I+'photo-gallery/modern_exterior_designs_1.jpg',U+'projects/#house-land-package'],
+ ['Innovative Products','Bormag double panel, triple panel, boards and materials.',I+'2019/07/BORMAG-DOUBLE-PANEL-350X350.jpg',U+'our-innovation/'],
+ ['Energy & Heating','Solar and wind, battery back-up, charging stations and low voltage heating.',I+'photo-gallery/Battery_Charging_Stations/Battery_Charging_Stations.png',U+'energy-heating/'],
+ ['Smart Home Technology','Smart hub systems, voice command activation, ventilation and air distribution.',I+'photo-gallery/modern_exterior_designs_6.jpg',U+'technology/']],
+ des:[['Modern Exterior Design 1','modern_exterior_designs_1.jpg'],['Modern Exterior Design 2','modern_exterior_designs_2.jpg'],['Modern Exterior Design 5','modern_exterior_designs_5.jpg'],['Open Plan Flat Roof Design','open_plan_flat_roof_modern_design.jpg'],['Modern Exterior Design 7','modern_exterior_designs_7.jpg'],['Modern Exterior Design 3','modern_exterior_designs_3.jpg']],
+ why:[['🧱','Innovative Building Solutions','Bormag (patent pending) building solutions for strong, highly insulated homes.'],['🎨','Modern Design Concepts','Full design flexibility across exteriors, interiors, kitchens, bathrooms and bedrooms.'],['📱','Smart Technology','Smart hub systems, voice command activation and ventilation units.'],['⚡','Energy & Heating','Solar, batteries and low voltage heating systems.'],['🏡','Practical Living Spaces','Tiny homes, granny flats and sunrooms.'],['🔥','Safety','Described as fire, chemical, water and sound safe.']],
+ prod:[['Bormag Double Panel',I+'2019/07/BORMAG-DOUBLE-PANEL-350X350.jpg',U+'our-innovation/'],['Bormag Triple Panel',I+'2019/07/BORMAG-TRIPLE-PANEL-350X350.jpg',U+'our-innovation/#bormag-triple-panel'],['Graphene Film Low Voltage Heating',I+'photo-gallery/Graphene_Film_low_Voltage_Heating_Systems/Graphene_Film_low_Voltage_Heating_Systems.png',U+'energy-heating/#graphene-film-low-voltage-heating-systems']],
+ faq:[['What types of home solutions does BORTAS offer?','Modern home designs, BORTAS Tiny Homes, Bormag building products, energy and heating systems, and smart technology. House & Land Package is listed as a project category.'],['What are BORTAS Tiny Homes?','The range includes Capsule Homes, Space Homes, Apple Pod Homes, Granny Flats, House on Wheels and Sunrooms.'],['What smart home technologies are available?','The technology page lists Smart Hub Systems, Voice Command Activation, and Ventilation and Air Distribution units. Contact BORTAS for details.'],['How can I enquire about a project?','Use the BORTAS Assistant, call +61 475 409 065 or email info@bortas.com.au.'],['How can I learn more about BORTAS products?','See Innovative Products, Energy & Heating and Certifications on the website, or contact the team. Prices and specifications are not published.']]};
+const img=(s,a)=>`<img src="${s}" alt="${a}" loading="lazy">`;
+$('#sol').innerHTML=KB.sol.map(s=>`<a class="tile" href="${s[3]}">${img(s[2],s[0])}<div><h3>${s[0]}</h3><p>${s[1]}</p><span>Explore More →</span></div></a>`).join('');
+$('#des').innerHTML=KB.des.map(d=>`<a class="tile" href="${U}modern-home-designs/">${img(I+'photo-gallery/'+d[1],d[0])}<div><h3>${d[0]}</h3><span>View Design →</span></div></a>`).join('');
+$('#why').innerHTML=KB.why.map(w=>`<div class="feat"><i>${w[0]}</i><h3>${w[1]}</h3><p>${w[2]}</p></div>`).join('');
+$('#prod').innerHTML=KB.prod.map(p=>`<a class="tile" href="${p[2]}">${img(p[1],p[0])}<div><h3>${p[0]}</h3><span>Learn More →</span></div></a>`).join('');
+$('#fq').innerHTML=KB.faq.map(f=>`<div class="faq"><button aria-expanded="false">${f[0]}</button><div>${f[1]}</div></div>`).join('');
+document.querySelectorAll('.faq button').forEach(b=>b.onclick=()=>{const f=b.parentNode,p=b.nextElementSibling,o=f.classList.toggle('o');p.style.maxHeight=o?p.scrollHeight+'px':0;b.setAttribute('aria-expanded',o)});
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&!i.dataset.f){i.dataset.f=1;const p=document.createElement('div');p.className='ph';p.textContent=i.alt;i.replaceWith(p)}},true);
+addEventListener('scroll',()=>$('#hd').classList.toggle('s',scrollY>40));
+$('#bg').onclick=()=>{const o=$('#nv').classList.toggle('on');$('#bg').setAttribute('aria-expanded',o)};
+document.querySelectorAll('#nv a').forEach(a=>a.addEventListener('click',()=>$('#nv').classList.remove('on')));
+
+/* ===== CHAT ===== */
+const cb=$('#cb'),chat=$('#chat'),S={started:false,lead:null,data:{},step:0,edit:null,intent:null,hist:[]};
+const FIELDS=[['name','Full name','What is your full name?'],['email','Email address','What is the best email address to reach you on?'],['phone','Phone number','And a phone number?'],['project','Project type',null],['location','Preferred location','Which suburb or area is the project for?'],['budget','Approximate budget (optional)','Do you have an approximate budget in mind? You can skip this.'],['timeline','Expected timeline','What timeline are you hoping for?'],['notes','Additional requirements','Any additional requirements? You can skip this.']];
+const OPTIONAL=['budget','notes'];
+const QUICK=["I'm interested in building a new home.","Tell me about Tiny Homes.","I want to explore your home designs.","Tell me about your smart home technology.","I have a project enquiry.","How can I contact BORTAS?"];
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const lk=a=>`<div class="row">${a.map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]} ↗</a>`).join('')}</div>`;
+const op=a=>`<div class="row">${a.map(x=>`<button data-q="${x}">${x}</button>`).join('')}</div>`;
+function say(h,w='b'){const d=document.createElement('div');d.className='m '+w;d.innerHTML=h;cb.appendChild(d);cb.scrollTop=cb.scrollHeight;S.hist.push({w,h});return d}
+function typing(fn){const t=document.createElement('div');t.className='m b ty';t.innerHTML='<i></i><i></i><i></i>';cb.appendChild(t);cb.scrollTop=cb.scrollHeight;setTimeout(()=>{t.remove();fn()},650)}
+function open(topic){chat.classList.add('on');chat.classList.remove('min');$('#fab').style.display='none';if(!S.started){S.started=true;say("Hi there! Welcome to BORTAS.\n\nI'm here to help you explore our home designs, tiny homes, innovative products and building solutions.\n\nWhat are you looking for today?");say('<small>This is a demo assistant using a fixed knowledge base from bortas.com.au. It is not connected to a live AI model.</small>')}
+ if(topic){const m={newhome:"I'm interested in building a new home.",tiny:'Tell me about Tiny Homes.',products:'Tell me about your innovative products.',energy:'Tell me about energy and smart home solutions.',project:'I have a project enquiry.'};send(m[topic])}}
+$('#fab').onclick=()=>open();$('#cl').onclick=()=>{chat.classList.remove('on');$('#fab').style.display=''};$('#mn').onclick=()=>chat.classList.toggle('min');
+$('#cq').innerHTML=QUICK.map(q=>`<button data-q="${q}">${q}</button>`).join('');
+document.addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){send(q.dataset.q);return}const c=e.target.closest('[data-chat]');if(c){e.preventDefault();open(c.dataset.chat)}});
+$('#cf').onsubmit=e=>{e.preventDefault();const v=$('#ci').value.trim();if(v){$('#ci').value='';send(v)}};
+function send(t){say(esc(t),'u');typing(()=>reply(t))}
+
+/* Replace reply() with a server-side call to a real AI/enquiry API in production. Never put keys in frontend code. */
+function reply(raw){const t=raw.toLowerCase();
+ if(S.lead&&!/^(cancel|stop|restart)$/.test(t))return leadInput(raw.trim());
+ if(/cancel|stop|restart/.test(t)&&S.lead){S.lead=null;return say('No problem, I have stopped the enquiry. Anything else I can help with?')}
+ if(/enquir|quote|discuss|project|start|get in touch|speak|talk to|build|new home|interested in a|buy/.test(t)&&!/projects page|completed/.test(t)){
+   const k=/tiny|capsule|granny|pod|sunroom|wheels/.test(t)?'Tiny Home':/energy|solar|heating|battery|smart|technolog/.test(t)?'Smart Home & Energy Solutions':/product|bormag|panel/.test(t)?'Innovative Products':/land|package/.test(t)?'House & Land Package':/new home|building|build/.test(t)?'New Home':null;
+   if(k)S.data.project=k;return startLead()}
+ if(/tiny|capsule|space home|pod|granny|wheels|sunroom/.test(t)){S.intent='Tiny Home';return say(`BORTAS Tiny Homes include Capsule Homes, Space Homes, Apple Pod Homes, Granny Flats, House on Wheels and Sunrooms. I can't confirm sizes, prices or availability from the website, so the team can help there.\n\nWould you like to start an enquiry?`)+(cb.lastChild.insertAdjacentHTML('beforeend',lk([['Explore Tiny Homes',U+'bortas-tiny-homes/']])+op(['I have a project enquiry.','How can I contact BORTAS?'])),0)}
+ if(/design|kitchen|bathroom|bedroom|interior|exterior/.test(t)){S.intent='New Home';return say('BORTAS shows modern designs for exteriors, interiors, kitchens, bathrooms and bedrooms. Which area interests you most?'+lk([['Exterior',U+'modern-home-designs/'],['Interiors',U+'modern-home-designs/#interior-designs'],['Kitchens',U+'modern-home-designs/#kitchens'],['Bathrooms',U+'modern-home-designs/#bathrooms'],['Bedrooms',U+'modern-home-designs/#bedrooms']])+op(['I have a project enquiry.']))}
+ if(/smart|hub|voice|ventilat|air|technolog/.test(t))return say('The technology page lists Smart Hub Systems, Voice Command Activation, and Ventilation and Air Distribution units. The page does not detail how they work, so the team can explain what suits your project.'+lk([['Technology',U+'technology/']])+op(['I have a project enquiry.']));
+ if(/energy|solar|wind|battery|heating|graphene|carbon|charging/.test(t))return say('Energy & Heating on the website covers solar and wind energy, battery back-up systems, battery charging stations, graphene film, carbon film and Bormag paint low voltage heating systems, and energy recovery systems. Pricing is not published.'+lk([['Energy & Heating',U+'energy-heating/']])+op(['I have a project enquiry.']));
+ if(/product|bormag|panel|board|material|insulat/.test(t))return say('Bormag (patent pending) products include Double Panel, Triple Panel, insulated heating wall and floor panels, boards and materials. BORTAS describes its homes as highly insulated and energy efficient.'+lk([['Innovative Products',U+'our-innovation/'],['Certifications',U+'certifications/']])+op(['I have a project enquiry.']));
+ if(/house and land|house & land|package|display|flats|units|town|villa|completed|portfolio/.test(t))return say('Project categories on the website are Houses, House & Land Package, Display Houses, Flats, Units, Town Houses and Villas. Two projects (Pakenham and Cranbourne South) are currently shown, with more details coming soon.'+lk([['Projects',U+'projects/']])+op(['I have a project enquiry.']));
+ if(/contact|phone|call|email|reach/.test(t))return say(`You can call ${KB.phone} or email ${KB.email}.`+lk([['Contact Page',KB.contact]])+op(['I have a project enquiry.']));
+ if(/price|cost|how much|budget|quote|finance|insur/.test(t))return say("I don't have verified pricing, so I won't guess. The website has Finance and Insurance pages, and the team can provide a quote."+lk([['Finance',U+'finance/'],['Insurance',U+'insurance/'],['Contact',KB.contact]])+op(['I have a project enquiry.']));
+ if(/about|who|company|founder|bormag/.test(t))return say('BORTAS is an Australian company offering safe, smart, energy efficient luxury homes. Founder Kayhan Bozkurt has 30+ years of experience and developed Bormag (patent pending).'+lk([['About Us',U+'about-us/']])+op(['I have a project enquiry.']));
+ if(/^(hi|hello|hey)\b/.test(t))return say('Hello! Are you thinking about a new home, a tiny home, or products and energy solutions?'+op(['Tell me about Tiny Homes.',"I'm interested in building a new home."]));
+ if(/thank/.test(t))return say("You're welcome! Anything else I can help with?"+op(['I have a project enquiry.']));
+ say("I don't have verified information on that. The BORTAS team can confirm it for you."+lk([['Contact BORTAS',KB.contact]])+op(['I have a project enquiry.','Tell me about Tiny Homes.']))}
+
+function startLead(){S.lead=true;S.step=0;S.edit=null;const f=FIELDS.filter(x=>!S.data[x[0]]);
+ say("That's great! I'd be happy to help you get started. I'll ask a few quick questions (type \"cancel\" any time). This is a demo enquiry only.");nextQ()}
+function nextQ(){const f=FIELDS.find(x=>!S.data[x[0]]&&!S.skip?.[x[0]]);
+ if(!f)return summary();
+ if(f[0]==='project')return say('What type of project are you planning?'+op(['New Home','Tiny Home','House & Land Package','Innovative Products','Smart Home & Energy Solutions','Other']));
+ say(f[2]+(OPTIONAL.includes(f[0])?op(['Skip']):''))}
+function leadInput(v){const f=FIELDS.find(x=>!S.data[x[0]]&&!S.skip?.[x[0]])||FIELDS[S.editIdx??0];const k=S.edit||f?.[0];
+ if(!k)return summary();
+ if(v==='Skip'&&OPTIONAL.includes(k)){(S.skip=S.skip||{})[k]=1;S.data[k]='Not supplied'}
+ else{if(k==='email'&&!/^\S+@\S+\.\S+$/.test(v))return say('That email does not look right. Could you re-enter it?');
+  if(k==='phone'&&!/^[\d\s+()-]{8,}$/.test(v))return say('Could you enter a valid phone number (digits only is fine)?');
+  if(k==='name'&&v.length<2)return say('Could you enter your full name?');S.data[k]=v}
+ if(S.edit){S.edit=null;return summary()}
+ if(k==='project'&&/tiny/i.test(v))say('Wonderful! Is it for personal living, additional accommodation or another purpose? (You can mention this in the additional requirements at the end.)');
+ nextQ()}
+function summary(){const d=S.data;S.skip=S.skip||{};S.lead='confirm';
+ say(`Thank you! Here is a summary of your enquiry:\n\nName: ${esc(d.name)}\nEmail: ${esc(d.email)}\nPhone: ${esc(d.phone)}\nInterest: ${esc(d.project)}\nLocation: ${esc(d.location)}\nBudget: ${esc(d.budget||'Not supplied')}\nTimeline: ${esc(d.timeline)}\nRequirements: ${esc(d.notes||'Not supplied')}\n\nWould you like to submit this enquiry?`+op(['Submit Enquiry','Edit Details']))}
+const _r=reply;reply=function(raw){const t=raw.toLowerCase();
+ if(S.lead==='confirm'){
+  if(raw==='Submit Enquiry'){S.lead=null;return say('Thank you for your interest in BORTAS! Your enquiry details have been captured in this demonstration. Our team would be able to follow up once the chatbot is connected to the live enquiry system.<br><small>Nothing was sent to BORTAS. To reach the team now: '+KB.phone+'.</small>')}
+  if(raw==='Edit Details'){return say('Which detail would you like to change?'+op(FIELDS.map(f=>'Edit: '+f[1])))}
+  if(raw.startsWith('Edit: ')){const f=FIELDS.find(x=>'Edit: '+x[1]===raw);S.lead=true;S.edit=f[0];if(f[0]==='project')return say('Choose a project type:'+op(['New Home','Tiny Home','House & Land Package','Innovative Products','Smart Home & Energy Solutions','Other']));return say(f[2]||'Please enter the new value.')}
+  return say('Please choose Submit Enquiry or Edit Details.'+op(['Submit Enquiry','Edit Details']))}
+ if(S.lead&&S.edit==null){const f=FIELDS.find(x=>!S.data[x[0]]&&!S.skip[x[0]]);if(!f){return summary()}}
+ return _r(raw)};
+</script>
+</body>
+</html>
